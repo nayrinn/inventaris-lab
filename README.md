@@ -1,6 +1,6 @@
 # Sistem Informasi Inventaris Barang Laboratorium
 
-Projek Akhir **Pemrograman Web 2 (22TIF0433)** — S1 Teknik Informatika, Universitas Pamulang.
+Projek Akhir **Pemrograman Web 2 ** — S1 Teknik Informatika, Universitas Pamulang.
 Judul nomor 2: Sistem Informasi Inventaris Barang Kampus/Lab.
 
 | | |
