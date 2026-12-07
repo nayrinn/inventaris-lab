@@ -1,66 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Inventaris Barang Laboratorium
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Projek Akhir **Pemrograman Web 2 (22TIF0433)** — S1 Teknik Informatika, Universitas Pamulang.
+Judul nomor 2: Sistem Informasi Inventaris Barang Kampus/Lab.
 
-## About Laravel
+| | |
+|---|---|
+| Nama | Muhammad Nashrul Husaini |
+| NIM | 231011400869 |
+| Kelas | 07TPLP021 |
+| Dosen pengampu | Jaka Sutresna, S.Kom., M.Kom. |
+| Repositori | https://github.com/nayrinn/inventaris-lab |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Deskripsi Aplikasi
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Aplikasi web berbasis Laravel untuk mencatat aset laboratorium: data barang, lokasi, kondisi,
+mutasi barang, dan peminjaman, lengkap dengan perhitungan stok tersedia otomatis serta laporan
+PDF dan Excel. Pengguna dibedakan menjadi dua role: **admin** dan **laboran**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Fitur
 
-## Learning Laravel
+- **Autentikasi**: login, logout, registrasi (otomatis role laboran), reset kata sandi, profil.
+- **Dashboard** per role (statistik stok, peminjaman terbaru, distribusi kondisi).
+- **Data barang** (admin): CRUD, pencarian, filter lokasi/kondisi, foto, riwayat peminjaman dan mutasi.
+- **Data lokasi dan kondisi** (admin): CRUD; tidak bisa dihapus bila masih dipakai barang.
+- **Mutasi barang** (admin): pindah lokasi dan/atau ubah kondisi dengan riwayat (lokasi asal/tujuan,
+  kondisi lama/baru, tanggal, petugas). Ditolak bila barang sedang dipinjam atau tidak ada perubahan.
+- **Peminjaman**: laboran mengajukan; admin mencatat, menandai dikembalikan, atau membatalkan.
+  Jumlah tidak boleh melebihi stok tersedia; peminjaman lewat tenggat ditandai Terlambat.
+- **Laporan** (admin): ringkasan inventaris; ekspor inventaris, peminjaman, dan mutasi ke PDF dan Excel.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Teknologi
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+PHP 8.x, Laravel 10, MySQL/MariaDB, Laravel Breeze (autentikasi), Blade + Tailwind CSS + Alpine.js (Vite),
+barryvdh/laravel-dompdf, maatwebsite/excel, Git/GitHub.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Langkah Instalasi
 
-## Laravel Sponsors
+**Prasyarat:** PHP 8.4 dengan ekstensi mbstring, xml, zip, gd, pdo_mysql (`composer.lock` memakai paket yang
+mensyaratkan PHP 8.4.1 atau lebih), Composer, Node.js + npm, serta MySQL atau MariaDB.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+git clone https://[URL repositori GitHub].git
+cd inventaris-lab
 
-### Premium Partners
+composer install
+cp .env.example .env
+php artisan key:generate
+```
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Buat basis data kosong, lalu sesuaikan `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` pada `.env`:
 
-## Contributing
+```bash
+mysql -u root -p -e "CREATE DATABASE inventaris_lab"
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+# contoh isi .env
+# DB_DATABASE=inventaris_lab
+# DB_USERNAME=root
+# DB_PASSWORD=
 
-## Code of Conduct
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buka `http://127.0.0.1:8000`.
 
-## Security Vulnerabilities
+> Gunakan `php artisan migrate:fresh --seed` untuk mengulang dari awal. Nama tabel memakai bahasa Indonesia:
+> `pengguna`, `lokasi`, `kondisi`, `barang`, `peminjaman`, `mutasi`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Akun Login Contoh
 
-## License
+Kata sandi semua akun: `password`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Role | Nama | Email |
+|---|---|---|
+| Admin | Admin Inventaris | admin@inventaris.test |
+| Laboran | Budi Santoso | budi@inventaris.test |
+| Laboran | Siti Rahayu | siti@inventaris.test |
+
+## Data Awal (Seeder)
+
+3 pengguna, 5 lokasi, 4 kondisi, 12 jenis barang, 4 contoh peminjaman, dan 2 contoh mutasi.
+
+## Penggunaan AI
+
+Sesuai ketentuan tugas: DeepSeek digunakan untuk membantu debugging dan penulisan kode; Claude (Anthropic)
+digunakan untuk analisis kode, penyusunan laporan dan slide, pengujian, perbaikan satu kesalahan kode,
+pembuatan modul mutasi, dan penyesuaian nama tabel. Rincian ada pada laporan Bab V.
