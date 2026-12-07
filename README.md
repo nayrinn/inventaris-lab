@@ -40,7 +40,7 @@ barryvdh/laravel-dompdf, maatwebsite/excel, Git/GitHub.
 mensyaratkan PHP 8.4.1 atau lebih), Composer, Node.js + npm, serta MySQL atau MariaDB.
 
 ```bash
-git clone https://[URL repositori GitHub].git
+git clone https://github.com/nayrinn/inventaris-lab.git
 cd inventaris-lab
 
 composer install
